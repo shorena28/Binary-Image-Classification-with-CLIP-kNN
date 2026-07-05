@@ -1,0 +1,121 @@
+https://colab.research.google.com/drive/1AEH9_6EcdG58KOW352j5YnFUYR3nzvIm#scrollTo=gSpDQ1ANGpEY
+
+# Image Classification with CLIP + kNN
+
+This project uses OpenAI CLIP and a simple k-Nearest Neighbors approach to classify images into two classes:
+
+- `galaktion`
+- `brother-prokletabidze`
+
+The notebook runs in Google Colab and uses reference images from Google Drive to compare new test images based on visual similarity.
+
+## Project Overview
+
+The goal of this project is to classify unseen images by comparing their CLIP image embeddings with reference image embeddings.
+
+Instead of training a model from scratch, the project uses a pretrained CLIP model:
+
+```python
+openai/clip-vit-base-patch32
+
+Each image is converted into a normalized embedding vector. Then cosine similarity is calculated between the test image and reference images from both classes.
+
+## How It Works
+
+1. Install required libraries
+2. Mount Google Drive
+3. Load the pretrained CLIP model
+4. Read reference images from two folders
+5. Convert reference images into CLIP embeddings
+6. Convert each test image into an embedding
+7. Compare similarities using top-k nearest neighbors
+8. Predict the class with the higher average similarity score
+9. Mark uncertain results when the difference is too small
+
+---
+
+## Technologies Used
+
+- Python
+- Google Colab
+- PyTorch
+- Transformers
+- OpenAI CLIP
+- NumPy
+- PIL
+
+---
+
+## Folder Structure
+
+```text
+Main File/
+│
+├── Galaktion/
+│   ├── image1.jpg
+│   ├── image2.jpg
+│
+├── Prokle/
+│   ├── image1.jpg
+│   ├── image2.jpg
+│
+Colab 3/
+│
+├── test_image1.jpg
+├── test_image2.jpg
+```
+
+---
+
+## Main Parameters
+
+```python
+K = 5
+UNCERTAINTY_THRESHOLD = 0.015
+```
+
+- **K = 5** means the model compares the test image with the top 5 most similar reference images.
+- **UNCERTAINTY_THRESHOLD** is used to avoid overconfident predictions when the two classes have very similar scores.
+
+---
+
+## Output Example
+
+```text
+Galaktion top-5 mean sim: 0.877
+Brother top-5 mean sim: 0.848
+diff: 0.0291
+Result: galaktion
+```
+
+### Possible Results
+
+```text
+galaktion
+brother-prokletabidze
+UNCERTAIN
+```
+
+---
+
+## How to Run
+
+1. Open the notebook in Google Colab.
+2. Install the required libraries.
+3. Mount Google Drive.
+4. Make sure the image folders are placed correctly.
+5. Run all notebook cells.
+6. View the prediction results printed in the output.
+
+---
+
+## Project Purpose
+
+This project demonstrates how pretrained vision-language models like **OpenAI CLIP** can be used for image similarity and binary image classification without training a custom deep learning model.
+
+### Applications
+
+- Binary image classification
+- Visual similarity comparison
+- Rapid machine learning prototyping
+- Portfolio and educational projects
